@@ -1,0 +1,116 @@
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #a8edea, #fed6e3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: "Segoe UI", sans-serif;
+    overflow: hidden;
+}
+
+/* 🌸 Background animé */
+.background span {
+    position: absolute;
+    bottom: -100px;
+    width: 25px;
+    height: 25px;
+    background: rgba(255,255,255,0.5);
+    border-radius: 50%;
+    animation: float 20s linear infinite;
+}
+
+.background span:nth-child(1){ left:10%; animation-duration:18s; }
+.background span:nth-child(2){ left:30%; animation-duration:22s; width:35px;height:35px;}
+.background span:nth-child(3){ left:50%; animation-duration:20s;}
+.background span:nth-child(4){ left:70%; animation-duration:26s; width:40px;height:40px;}
+.background span:nth-child(5){ left:90%; animation-duration:19s;}
+
+@keyframes float {
+    from { transform: translateY(0); opacity: 0; }
+    to   { transform: translateY(-120vh); opacity: 1; }
+}
+
+/* 💌 Card */
+.card {
+    position: relative;
+    background: white;
+    padding: 40px 30px;
+    width: 90%;
+    max-width: 420px;
+    text-align: center;
+    border-radius: 22px;
+    box-shadow: 0 25px 60px rgba(0,0,0,0.25);
+    animation: appear 1.2s ease;
+}
+
+@keyframes appear {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+.title {
+    color: #4a7c7a;
+    margin-bottom: 10px;
+}
+
+.subtitle {
+    color: #6f8f8d;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* Bouton */
+button {
+    padding: 12px 30px;
+    border: none;
+    border-radius: 30px;
+    background: linear-gradient(135deg, #84fab0, #8fd3f4);
+    color: #245f5b;
+    font-size: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+/* Message */
+.content {
+    margin-top: 30px;
+    animation: fadeText 1.5s ease forwards;
+}
+
+@keyframes fadeText {
+    from { opacity: 0; }
+    to   { opacity: 1; }
+}
+
+.message {
+    font-size: 17px;
+    line-height: 1.8;
+    color: #3a4f4f;
+}
+
+.signature {
+    margin-top: 25px;
+    font-style: italic;
+    color: #6f8f8d;
+}
+
+.hidden {
+    display: none;
+}
+
+/* 📱 Mobile */
+@media (max-width: 500px) {
+    .message {
+        font-size: 16px;
+    }
+}
